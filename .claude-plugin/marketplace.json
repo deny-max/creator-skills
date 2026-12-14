@@ -1,0 +1,12 @@
+{
+  "name": "creator-skills",
+  "description": "Free Claude Code skills for creators: premium three.js materials and a token budget meter",
+  "owner": { "name": "deny-max" },
+  "plugins": [
+    {
+      "name": "creator-skills",
+      "source": "./plugins/creator-skills",
+      "description": "3d-materials (five material recipes, the five-part prompt, the check loop) and token-budget (what a task cost in tokens and API dollars)"
+    }
+  ]
+}

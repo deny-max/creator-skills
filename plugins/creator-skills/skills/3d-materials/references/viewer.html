@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>3D materials viewer</title>
+<!-- three.js r149 is the last release that ships the single-file build used by materials.js -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="materials.js"></script>
+<style>
+  body { margin: 0; background: #0b0f19; color: #e5e7eb; font: 14px system-ui, sans-serif; }
+  canvas { display: block; width: 100vw; height: calc(100vh - 44px); }
+  nav { height: 44px; display: flex; gap: 8px; align-items: center; padding: 0 12px; }
+  a { color: #ffe619; } label { margin-left: auto; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="?m=bubble">soap film</a> · <a href="?m=kintsugi">kintsugi</a> · <a href="?m=ink">ink</a> ·
+  <a href="?m=crystal">crystal</a> · <a href="?m=lotus">paper lotus</a>
+  <label><input type="checkbox" id="naive" /> first try (naive)</label>
+  <span id="time"></span>
+</nav>
+<canvas id="c" width="1280" height="720"></canvas>
+<script>
+  // ?m=<material> picks the scene; &t=<seconds> freezes one moment (for screenshots in the check loop).
+  const q = new URLSearchParams(location.search);
+  const scene = Mats.create(document.getElementById("c"), q.get("m") || "crystal");
+  const frozen = q.has("t") ? parseFloat(q.get("t")) : null;
+  const naive = document.getElementById("naive");
+  const t0 = performance.now();
+  function frame() {
+    const t = frozen ?? ((performance.now() - t0) / 1000) % 12;
+    scene.render(t, { naive: naive.checked ? 1 : 0 });
+    document.getElementById("time").textContent = "t = " + t.toFixed(2) + " s";
+    if (frozen === null) requestAnimationFrame(frame);
+  }
+  naive.onchange = () => { if (frozen !== null) frame(); };
+  frame();
+</script>
+</body>
+</html>
