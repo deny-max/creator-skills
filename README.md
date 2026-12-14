@@ -1,6 +1,6 @@
 # creator-skills
 
-Two free skills for Claude Code.
+Three free skills for Claude Code.
 
 | Skill | What it does |
 |---|---|
@@ -23,7 +23,7 @@ claude plugin marketplace add deny-max/creator-skills
 claude plugin install creator-skills@creator-skills
 ```
 
-The skills then show up as `/creator-skills:3d-materials` and `/creator-skills:token-budget`.
+The skills then show up as `/creator-skills:3d-materials`, `/creator-skills:token-budget` and `/creator-skills:cartoon-director`.
 
 ## Commands
 
@@ -58,3 +58,18 @@ The crystal's dispersion is exaggerated on purpose: the real value for diamond (
 ## License
 
 MIT
+
+## cartoon-director in one minute
+
+A 60-second vertical cartoon short in code (three.js + HyperFrames): flat characters in a lit 3D world. Four steps,
+each ending in a number: story check (is it taken?), world (canvas textures, light, camera path), acting (moods on
+the word, mouths from the voice), critic (frozen stretches = 0, seconds per shot <= 3.2).
+
+```
+python <plugin>/skills/cartoon-director/scripts/story_check.py "rented pineapples" --n 30
+python <plugin>/skills/cartoon-director/scripts/motion_check.py renders/short.mp4
+python <plugin>/skills/cartoon-director/scripts/shot_length.py a.mp4 b.mp4 c.mp4
+node <plugin>/skills/cartoon-director/scripts/shot_lock.mjs lock toon.js shots.json
+```
+
+Needs `ffmpeg`, `yt-dlp`, Python with `numpy`, Node 18+. The engine of our short is in `references/toon.js`.
