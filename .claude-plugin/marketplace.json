@@ -1,6 +1,6 @@
 {
   "name": "creator-skills",
-  "description": "Free Claude Code skills for creators: premium three.js materials, a token budget meter and a cartoon short director",
+  "description": "Free Claude Code skills for creators: premium three.js materials, a token budget meter, a cartoon short director and 3D stickman films",
   "owner": {
     "name": "deny-max"
   },
@@ -8,7 +8,7 @@
     {
       "name": "creator-skills",
       "source": "./plugins/creator-skills",
-      "description": "3d-materials (five material recipes, the five-part prompt, the check loop), token-budget (what a task cost in tokens and API dollars) and cartoon-director (a vertical cartoon short in code, checked with numbers)"
+      "description": "3d-materials (five material recipes, the five-part prompt, the check loop), token-budget (what a task cost in tokens and API dollars), cartoon-director (a vertical cartoon short in code, checked with numbers) and stickman-3d (a narrated 3D stickman film from an idea or a voice file)"
     }
   ]
 }

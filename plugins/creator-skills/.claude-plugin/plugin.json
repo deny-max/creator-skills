@@ -1,7 +1,7 @@
 {
   "name": "creator-skills",
-  "version": "0.2.0",
-  "description": "3d-materials, token-budget and cartoon-director skills for Claude Code",
+  "version": "0.3.0",
+  "description": "3d-materials, token-budget, cartoon-director and stickman-3d skills for Claude Code",
   "author": {
     "name": "deny-max"
   }

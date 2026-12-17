@@ -1,11 +1,13 @@
 # creator-skills
 
-Three free skills for Claude Code.
+Four free skills for Claude Code.
 
 | Skill | What it does |
 |---|---|
 | `3d-materials` | Five three.js material recipes (soap film, kintsugi, ink in water, crystal with dispersion, paper lotus), the five-part prompt (material, rule, light, camera, timing) and the check loop: still frames, list what is wrong, fix one rule at a time. |
 | `token-budget` | Counts the tokens and the API-price cost of a task from your local Claude Code logs. Start a task, mark steps, get a table per step. |
+| `cartoon-director` | A 60-second vertical cartoon short in code: flat characters in a lit 3D world, checked with numbers (frozen frames, seconds per shot). |
+| `stickman-3d` | A narrated 3D stickman film from an idea or a voice file: real 3D stick figures, ten lit sets, seven styles, cuts on the spoken word. No key, no paid generator. |
 
 ## Install
 
@@ -23,7 +25,7 @@ claude plugin marketplace add deny-max/creator-skills
 claude plugin install creator-skills@creator-skills
 ```
 
-The skills then show up as `/creator-skills:3d-materials`, `/creator-skills:token-budget` and `/creator-skills:cartoon-director`.
+The skills then show up as `/creator-skills:3d-materials`, `/creator-skills:token-budget`, `/creator-skills:cartoon-director` and `/creator-skills:stickman-3d`.
 
 ## Commands
 
@@ -33,7 +35,25 @@ The skills then show up as `/creator-skills:3d-materials`, `/creator-skills:toke
 | `/creator-skills:show crystal` | opens a material in the browser (`bubble`, `kintsugi`, `ink`, `crystal`, `lotus` or your own .html) |
 | `/creator-skills:frames lotus 1,3,5` | takes still frames at those seconds and lists what looks wrong |
 | `/creator-skills:render-video materials/velvet-ribbon.html 6` | renders the page to an MP4, frame by frame |
+| `/creator-skills:stickman What if the sun went out for one hour?` | writes the script, plans the shots, checks stills, renders the film (also takes a script file or a `voice.wav`) |
 | `/creator-skills:budget start my-video` | token budget: `start`, `step <name>`, `stop`, `report` |
+
+## stickman-3d in one minute
+
+A film is one data file, `episode.js`: who stands where, what they feel, where the camera is, and on which spoken word it changes. The engine (three.js, included) does the figures, faces, walking, sets, light, ink lines and lens blur, and [HyperFrames](https://www.npmjs.com/package/hyperframes) records it frame by frame.
+
+```
+node <plugin>/skills/stickman-3d/scripts/new_episode.mjs my-film
+cd my-film
+python <plugin>/skills/stickman-3d/scripts/words.py assets/voice.wav --script script.txt
+node <plugin>/skills/stickman-3d/scripts/stills.mjs . --per 2
+node <plugin>/skills/stickman-3d/scripts/render.mjs . film.mp4
+python <plugin>/skills/stickman-3d/scripts/check_episode.py film.mp4 --episode .
+```
+
+Needs Node 22+, `ffmpeg` and Python 3.10+. Any wav works as the voice. For word times it uses `faster-whisper`, `openai-whisper` or `whisper.cpp`; with none of them, `--even` spreads the words of your script over the speech. The first run downloads HyperFrames through `npx`. Styles: `classic`, `ink`, `neon`, `paper`, `clay`, `blueprint`, `chalk`. Vertical film: `--portrait`.
+
+Included third-party files: three.js (MIT) and the font Bricolage Grotesque (SIL Open Font License).
 
 ## token-budget in one minute
 
